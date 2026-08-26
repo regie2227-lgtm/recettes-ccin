@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECETTES PRO - CHAMBRE DE COMMERCE DU NIGER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #2a5298;
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .user-info {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .user-info strong {
+            color: #1e3c72;
+        }
+
+        .login-container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-top: 5px solid #2a5298;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .login-container .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 8px rgba(42, 82, 152, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(30, 60, 114, 0.4);
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #2a5298;
+        }
+
+        .kpi-card h3 {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .kpi-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab-btn {
+            background: #f5f5f5;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            color: #666;
+            width: auto;
+        }
+
+        .tab-btn.active {
+            background: #2a5298;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        .chart-container {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #2a5298;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .btn-logout {
+            background: #ff9800;
+            padding: 10px 20px;
+            width: auto;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9em;
+            width: auto;
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+        }
+
+        .btn-success {
+            background: #4CAF50;
+        }
+
+        .doublon-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.8em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-box .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #f5576c;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .tabs {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .tabs, .tab-btn, .btn-logout {
+                display: none;
+            }
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        .suggestions {
+            background: #f5f5f5;
+            max-height: 150px;
+            overflow-y: auto;
+            border-radius: 5px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .suggestions.show {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .suggestion-item:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN -->
+    <div id="loginSection" class="login-container">
+        <h2>🏢 RECETTES PRO</h2>
+        <p class="subtitle">Chambre de Commerce du Niger</p>
+        <div class="form-group">
+            <label>👤 Nom d'utilisateur</label>
+            <input type="text" id="username" placeholder="Votre identifiant">
+        </div>
+        <div class="form-group">
+            <label>🔐 Mot de passe</label>
+            <input type="password" id="password" placeholder="Votre mot de passe">
+        </div>
+        <button onclick="login()">SE CONNECTER</button>
+    </div>
+
+    <!-- APP -->
+    <div id="appSection" class="hidden">
+        <div class="header">
+            <h1>🏢 RECETTES - CHAMBRE DE COMMERCE DU NIGER</h1>
+            <p>Ristournes aux agents du MT/AC - Version Professionnelle</p>
+            <div class="header-info">
+                <div class="user-info">
+                    👤 <strong id="userDisplay"></strong> | 🔐 <strong id="roleDisplay"></strong>
+                </div>
+                <div>
+                    <button class="btn-logout" onclick="logout()">🚪 DÉCONNEXION</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- DASHBOARD KPIs -->
+            <div id="dashboardKpis" class="dashboard-grid hidden">
+                <div class="kpi-card">
+                    <h3>Total Montant</h3>
+                    <div class="kpi-value" id="kpiTotal">0 FCFA</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Total Ristournes</h3>
+                    <div class="kpi-value" id="kpiRistourne">0 FCFA</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Nombre Recettes</h3>
+                    <div class="kpi-value" id="kpiCount">0</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Doublons</h3>
+                    <div class="kpi-value" id="kpiDoublons">0</div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('saisie')">📝 SAISIE</button>
+                <button class="tab-btn" id="tabDashboard" onclick="openTab('dashboard')">📊 TABLEAU DE BORD</button>
+                <button class="tab-btn" id="tabUsers" onclick="openTab('users')">👥 UTILISATEURS</button>
+                <button class="tab-btn" id="tabAudit" onclick="openTab('audit')">📋 AUDIT</button>
+                <button class="tab-btn" id="tabRapport" onclick="openTab('rapport')">📄 RAPPORT</button>
+            </div>
+
+            <!-- TAB: SAISIE -->
+            <div id="saisie" class="tab-content active">
+                <div class="section">
+                    <h2>📝 Nouvelle saisie de reçu</h2>
+                    
+                    <div id="alertMsg" class="hidden"></div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Numéro du reçu *</label>
+                            <input type="text" id="numRecu" placeholder="Ex: 001">
+                        </div>
+                        <div class="form-group">
+                            <label>Date d'émission *</label>
+                            <input type="date" id="dateEmission">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom du demandeur *</label>
+                            <input type="text" id="demandeur" placeholder="Tapez le nom">
+                            <div id="demandeurSuggestions" class="suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nom du porteur *</label>
+                            <input type="text" id="porteur" placeholder="Tapez le nom">
+                            <div id="porteurSuggestions" class="suggestions"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Montant (FCFA) *</label>
+                            <input type="number" id="montant" placeholder="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="description" placeholder="Notes optionnelles">
+                        </div>
+                    </div>
+
+                    <button onclick="saisirRecu()" class="btn-success" style="width: auto; padding: 12px 30px; font-size: 1.1em;">✅ ENREGISTRER</button>
+                </div>
+
+                <!-- LISTE RECETTES AGENT -->
+                <div class="section" id="myRecusSection" class="hidden">
+                    <h2>📋 Mes recettes</h2>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <h4>Montant Total</h4>
+                            <div class="value" id="myTotal">0 FCFA</div>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Ristournes (15%)</h4>
+                            <div class="value" id="myRistourne">0 FCFA</div>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Nombre Recettes</h4>
+                            <div class="value" id="myCount">0</div>
+                        </div>
+                    </div>
+                    <div id="myRecusList"></div>
+                </div>
+            </div>
+
+            <!-- TAB: DASHBOARD -->
+            <div id="dashboard" class="tab-content">
+                <div class="section">
+                    <h2>📊 TABLEAU DE BORD ADMINISTRATEUR</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Période - Du:</label>
+                            <input type="date" id="filterDateStart" onchange="updateDashboard()">
+                        </div>
+                        <div class="form-group">
+                            <label>Au:</label>
+                            <input type="date" id="filterDateEnd" onchange="updateDashboard()">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <button class="btn-small btn-success" onclick="clearFilter()">🔄 Réinitialiser</button>
+                        <button class="btn-small" onclick="exportData()">📥 Exporter CSV</button>
+                        <button class="btn-small" onclick="printPage()">📄 Imprimer</button>
+                    </div>
+
+                    <h3 style="margin-top: 30px; margin-bottom: 15px;">Résumé par période</h3>
+                    <div class="table-container">
+                        <table id="summaryTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Nbre Recettes</th>
+                                    <th>Montant Total</th>
+                                    <th>Ristournes Total</th>
+                                    <th>Agents</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summaryBody"></tbody>
+                        </table>
+                    </div>
+
+                    <h3 style="margin-top: 30px; margin-bottom: 15px;">Détails des recettes</h3>
+                    <div id="recusList"></div>
+                </div>
+            </div>
+
+            <!-- TAB: UTILISATEURS -->
+            <div id="users" class="tab-content">
+                <div class="section">
+                    <h2>👥 GESTION DES UTILISATEURS</h2>
+                    
+                    <div id="adminOnly" class="hidden">
+                        <h3 style="margin-bottom: 15px;">Créer un nouvel agent</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nom de l'agent *</label>
+                                <input type="text" id="newUserName" placeholder="Ex: Agent01">
+                            </div>
+                            <div class="form-group">
+                                <label>Mot de passe *</label>
+                                <input type="password" id="newUserPassword" placeholder="Mot de passe">
+                            </div>
+                        </div>
+                        <button onclick="createUser()" class="btn-success" style="width: auto;">➕ CRÉER L'AGENT</button>
+
+                        <h3 style="margin-top: 30px; margin-bottom: 15px;">Liste des agents</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Rôle</th>
+                                    <th>Date Création</th>
+                                    <th>Recettes Saisies</th>
+                                    <th>Montant Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="agentOnly" class="hidden">
+                        <p style="text-align: center; color: #999; padding: 30px;">
+                            👤 Vous êtes agent. Vous ne pouvez pas gérer les utilisateurs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: AUDIT -->
+            <div id="audit" class="tab-content">
+                <div class="section">
+                    <h2>📋 HISTORIQUE ET AUDIT</h2>
+                    
+                    <div class="form-row" style="margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label>Filtrer par agent:</label>
+                            <select id="auditAgent" onchange="updateAudit()">
+                                <option value="">Tous les agents</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Filtrer par action:</label>
+                            <select id="auditAction" onchange="updateAudit()">
+                                <option value="">Toutes les actions</option>
+                                <option value="saisie">Nouvelle saisie</option>
+                                <option value="suppression">Suppression</option>
+                                <option value="connexion">Connexion</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date/Heure</th>
+                                <th>Utilisateur</th>
+                                <th>Action</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB: RAPPORT -->
+            <div id="rapport" class="tab-content">
+                <div class="section" id="rapportSection">
+                    <h2>📄 RAPPORT PROFESSIONNEL</h2>
+                    
+                    <div class="form-row" style="margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label>Date de début:</label>
+                            <input type="date" id="reportStart">
+                        </div>
+                        <div class="form-group">
+                            <label>Date de fin:</label>
+                            <input type="date" id="reportEnd">
+                        </div>
+                    </div>
+
+                    <button onclick="generateReport()" class="btn-success" style="width: auto; margin-bottom: 20px;">📋 GÉNÉRER RAPPORT</button>
+
+                    <div id="rapportContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentRole = null;
+        let allRecus = [];
+        let allUsers = [];
+        let auditLog = [];
+        let demandeurs = [];
+        let porteurs = [];
+
+        // ==================== AUTHENTIFICATION ====================
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (!users.length) {
+                users = [
+                    { id: 1, username: 'admin', password: 'admin123', role: 'admin', createdAt: new Date().toISOString() }
+                ];
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (!user) {
+                alert('Identifiants incorrects');
+                return;
+            }
+
+            currentUser = username;
+            currentRole = user.role;
+            localStorage.setItem('session', JSON.stringify({ username, role: user.role }));
+
+            logAction('connexion', `${username} s'est connecté(e)`);
+
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('appSection').classList.remove('hidden');
+            document.getElementById('userDisplay').textContent = username;
+            document.getElementById('roleDisplay').textContent = currentRole === 'admin' ? '🔑 ADMINISTRATEUR' : '👤 AGENT';
+
+            if (currentRole === 'admin') {
+                document.getElementById('tabDashboard').style.display = 'inline-block';
+                document.getElementById('tabUsers').style.display = 'inline-block';
+                document.getElementById('tabAudit').style.display = 'inline-block';
+                document.getElementById('tabRapport').style.display = 'inline-block';
+                document.getElementById('dashboardKpis').classList.remove('hidden');
+                document.getElementById('adminOnly').classList.remove('hidden');
+                document.getElementById('agentOnly').classList.add('hidden');
+                document.getElementById('myRecusSection').classList.add('hidden');
+            } else {
+                document.getElementById('tabDashboard').style.display = 'none';
+                document.getElementById('tabUsers').style.display = 'none';
+                document.getElementById('tabAudit').style.display = 'none';
+                document.getElementById('tabRapport').style.display = 'none';
+                document.getElementById('adminOnly').classList.add('hidden');
+                document.getElementById('agentOnly').classList.remove('hidden');
+                document.getElementById('myRecusSection').classList.remove('hidden');
+            }
+
+            loadAllData();
+        }
+
+        function logout() {
+            logAction('déconnexion', `${currentUser} s'est déconnecté(e)`);
+            currentUser = null;
+            currentRole = null;
+            localStorage.removeItem('session');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('appSection').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // ==================== GESTION DES DONNÉES ====================
+        function loadAllData() {
+            allRecus = JSON.parse(localStorage.getItem('recus') || '[]');
+            allUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            auditLog = JSON.parse(localStorage.getItem('auditLog') || '[]');
+            demandeurs = JSON.parse(localStorage.getItem('demandeurs') || '[]');
+            porteurs = JSON.parse(localStorage.getItem('porteurs') || '[]');
+
+            setTodayDate();
+            displayData();
+            updateDashboard();
+            updateAudit();
+            loadUsersTable();
+        }
+
+        // ==================== SAISIE REÇU ====================
+        function saisirRecu() {
+            const numRecu = document.getElementById('numRecu').value;
+            const demandeur = document.getElementById('demandeur').value;
+            const porteur = document.getElementById('porteur').value;
+            const dateEmission = document.getElementById('dateEmission').value;
+            const montant = parseFloat(document.getElementById('montant').value);
+            const description = document.getElementById('description').value;
+
+            if (!numRecu || !demandeur || !dateEmission || !montant) {
+                showAlert('Veuillez remplir tous les champs obligatoires', 'danger');
+                return;
+            }
+
+            const doublon = allRecus.some(r => r.numRecu === numRecu && !r.deleted);
+
+            const recu = {
+                id: Date.now().toString(),
+                numRecu,
+                demandeur,
+                porteur,
+                dateEmission,
+                montant,
+                description,
+                ristourne: montant * 0.15,
+                agent: currentUser,
+                dateCreation: new Date().toISOString(),
+                doublon: doublon,
+                deleted: false
+            };
+
+            allRecus.push(recu);
+            localStorage.setItem('recus', JSON.stringify(allRecus));
+
+            addDemandeur(demandeur);
+            addPorteur(porteur);
+
+            logAction('saisie', `N° ${numRecu} - ${montant} FCFA - ${doublon ? 'DOUBLON DÉTECTÉ' : 'OK'}`);
+
+            document.getElementById('numRecu').value = '';
+            document.getElementById('demandeur').value = '';
+            document.getElementById('porteur').value = '';
+            document.getElementById('montant').value = '';
+            document.getElementById('description').value = '';
+
+            showAlert(
+                doublon ? '⚠️ ATTENTION: Numéro en doublon détecté!' : '✅ Reçu enregistré avec succès',
+                doublon ? 'danger' : 'success'
+            );
+
+            displayData();
+            updateDashboard();
+        }
+
+        function addDemandeur(val) {
+            if (val && !demandeurs.includes(val)) {
+                demandeurs.push(val);
+                localStorage.setItem('demandeurs', JSON.stringify(demandeurs));
+            }
+        }
+
+        function addPorteur(val) {
+            if (val && !porteurs.includes(val)) {
+                porteurs.push(val);
+                localStorage.setItem('porteurs', JSON.stringify(porteurs));
+            }
+        }
+
+        // ==================== AFFICHAGE ====================
+        function displayData() {
+            if (currentRole === 'agent') {
+                displayMyRecus();
+            } else {
+                displaySummary();
+                displayRecus();
+            }
+        }
+
+        function displayMyRecus() {
+            const list = document.getElementById('myRecusList');
+            let myRecus = allRecus.filter(r => r.agent === currentUser && !r.deleted);
+
+            let html = '<table><thead><tr><th>N°</th><th>Demandeur</th><th>Date</th><th>Montant</th><th>Ristourne</th><th>Actions</th></tr></thead><tbody>';
+
+            myRecus.forEach(r => {
+                html += `<tr>
+                    <td>${r.numRecu}</td>
+                    <td>${r.demandeur}</td>
+                    <td>${r.dateEmission}</td>
+                    <td style="font-weight: bold; color: #2a5298;">${r.montant.toLocaleString('fr-FR')} FCFA</td>
+                    <td style="color: #f5576c; font-weight: bold;">${r.ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
+                    <td><button class="btn-small btn-delete" onclick="deleteRecu('${r.id}')">🗑️</button></td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            list.innerHTML = html;
+
+            const total = myRecus.reduce((sum, r) => sum + r.montant, 0);
+            const ristourne = myRecus.reduce((sum, r) => sum + r.ristourne, 0);
+
+            document.getElementById('myTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+            document.getElementById('myRistourne').textContent = ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' FCFA';
+            document.getElementById('myCount').textContent = myRecus.length;
+        }
+
+        function displaySummary() {
+            const tbody = document.getElementById('summaryBody');
+            tbody.innerHTML = '';
+
+            let filtered = allRecus.filter(r => !r.deleted);
+            const filterDateStart = document.getElementById('filterDateStart').value;
+            const filterDateEnd = document.getElementById('filterDateEnd').value;
+            
+            if (filterDateStart && filterDateEnd) {
+                filtered = filtered.filter(r => r.dateEmission >= filterDateStart && r.dateEmission <= filterDateEnd);
+            } else if (filterDateStart) {
+                filtered = filtered.filter(r => r.dateEmission >= filterDateStart);
+            } else if (filterDateEnd) {
+                filtered = filtered.filter(r => r.dateEmission <= filterDateEnd);
+            }
+
+            const grouped = {};
+            filtered.forEach(r => {
+                if (!grouped[r.dateEmission]) {
+                    grouped[r.dateEmission] = {
+                        count: 0,
+                        montantTotal: 0,
+                        ristourneTotal: 0,
+                        agents: new Set()
+                    };
+                }
+                grouped[r.dateEmission].count++;
+                grouped[r.dateEmission].montantTotal += r.montant;
+                grouped[r.dateEmission].ristourneTotal += r.ristourne;
+                grouped[r.dateEmission].agents.add(r.agent);
+            });
+
+            Object.keys(grouped).sort().reverse().forEach(date => {
+                const data = grouped[date];
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${date}</strong></td>
+                    <td>${data.count}</td>
+                    <td style="font-weight: bold; color: #2a5298;">${data.montantTotal.toLocaleString('fr-FR')} FCFA</td>
+                    <td style="color: #f5576c; font-weight: bold;">${data.ristourneTotal.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
+                    <td>${Array.from(data.agents).join(', ')}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function displayRecus() {
+            const list = document.getElementById('recusList');
+            let filtered = allRecus.filter(r => !r.deleted).sort((a, b) => parseInt(a.numRecu) - parseInt(b.numRecu));
+            
+            const filterDateStart = document.getElementById('filterDateStart').value;
+            const filterDateEnd = document.getElementById('filterDateEnd').value;
+            
+            if (filterDateStart && filterDateEnd) {
+                filtered = filtered.filter(r => r.dateEmission >= filterDateStart && r.dateEmission <= filterDateEnd);
+            } else if (filterDateStart) {
+                filtered = filtered.filter(r => r.dateEmission >= filterDateStart);
+            } else if (filterDateEnd) {
+                filtered = filtered.filter(r => r.dateEmission <= filterDateEnd);
+            }
+
+            let html = '<table><thead><tr><th>N°</th><th>Demandeur</th><th>Date</th><th>Montant</th><th>Ristourne</th>' + (currentRole === 'admin' ? '<th>Actions</th>' : '') + '</tr></thead><tbody>';
+
+            filtered.forEach(r => {
+                const rowClass = r.doublon ? ' style="background: #ffe0e0;"' : '';
+                const doublon = r.doublon ? ` <span class="doublon-badge">DOUBLON</span>` : '';
+                const actionBtn = currentRole === 'admin' ? `<td><button class="btn-small" style="background: #4CAF50; margin-right: 5px;" onclick="editRecu('${r.id}')">✏️</button> <button class="btn-small btn-delete" onclick="deleteRecu('${r.id}')">🗑️</button></td>` : '';
+                html += `<tr${rowClass}>
+                    <td><strong>${r.numRecu}${doublon}</strong></td>
+                    <td>${r.demandeur}</td>
+                    <td>${r.dateEmission}</td>
+                    <td style="color: #2a5298; font-weight: bold;">${r.montant.toLocaleString('fr-FR')} FCFA</td>
+                    <td style="color: #f5576c; font-weight: bold;">${r.ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
+                    ${actionBtn}
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            list.innerHTML = html;
+        }
+
+        // ==================== DASHBOARD ====================
+        function updateDashboard() {
+            let filtered = allRecus.filter(r => !r.deleted);
+            const filterDateStart = document.getElementById('filterDateStart').value;
+            const filterDateEnd = document.getElementById('filterDateEnd').value;
+            
+            if (filterDateStart && filterDateEnd) {
+                filtered = filtered.filter(r => r.dateEmission >= filterDateStart && r.dateEmission <= filterDateEnd);
+            } else if (filterDateStart) {
+                filtered = filtered.filter(r => r.dateEmission >= filterDateStart);
+            } else if (filterDateEnd) {
+                filtered = filtered.filter(r => r.dateEmission <= filterDateEnd);
+            }
+
+            const total = filtered.reduce((sum, r) => sum + r.montant, 0);
+            const ristourne = filtered.reduce((sum, r) => sum + r.ristourne, 0);
+            const doublons = filtered.filter(r => r.doublon).length;
+
+            document.getElementById('kpiTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+            document.getElementById('kpiRistourne').textContent = ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' FCFA';
+            document.getElementById('kpiCount').textContent = filtered.length;
+            document.getElementById('kpiDoublons').textContent = doublons;
+
+            displaySummary();
+            displayRecus();
+        }
+
+        function clearFilter() {
+            document.getElementById('filterDateStart').value = '';
+            document.getElementById('filterDateEnd').value = '';
+            updateDashboard();
+        }
+
+        // ==================== UTILISATEURS ====================
+        function createUser() {
+            const username = document.getElementById('newUserName').value;
+            const password = document.getElementById('newUserPassword').value;
+
+            if (!username || !password) {
+                showAlert('Veuillez remplir tous les champs', 'danger');
+                return;
+            }
+
+            if (allUsers.some(u => u.username === username)) {
+                showAlert('Cet utilisateur existe déjà', 'danger');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                username,
+                password,
+                role: 'agent',
+                createdAt: new Date().toISOString()
+            };
+
+            allUsers.push(newUser);
+            localStorage.setItem('users', JSON.stringify(allUsers));
+
+            logAction('création_user', `Agent créé: ${username}`);
+
+            document.getElementById('newUserName').value = '';
+            document.getElementById('newUserPassword').value = '';
+
+            showAlert(`✅ Agent "${username}" créé avec succès`, 'success');
+            loadUsersTable();
+        }
+
+        function loadUsersTable() {
+            const tbody = document.getElementById('usersTable');
+            tbody.innerHTML = '';
+
+            allUsers.filter(u => u.role === 'agent').forEach(user => {
+                const userRecus = allRecus.filter(r => r.agent === user.username && !r.deleted);
+                const montantTotal = userRecus.reduce((sum, r) => sum + r.montant, 0);
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.username}</td>
+                    <td><strong>AGENT</strong></td>
+                    <td>${new Date(user.createdAt).toLocaleDateString('fr-FR')}</td>
+                    <td>${userRecus.length}</td>
+                    <td style="color: #2a5298; font-weight: bold;">${montantTotal.toLocaleString('fr-FR')} FCFA</td>
+                    <td><button class="btn-small btn-delete" onclick="deleteUser('${user.username}')">🗑️ Supprimer</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function deleteUser(username) {
+            if (!confirm(`Êtes-vous sûr de vouloir supprimer l'agent "${username}" ?`)) return;
+
+            allUsers = allUsers.filter(u => u.username !== username);
+            localStorage.setItem('users', JSON.stringify(allUsers));
+
+            logAction('suppression_user', `Agent supprimé: ${username}`);
+            showAlert(`Agent supprimé`, 'success');
+            loadUsersTable();
+        }
+
+        // ==================== AUDIT ====================
+        function logAction(action, details) {
+            const log = {
+                timestamp: new Date().toISOString(),
+                user: currentUser || 'Système',
+                action: action,
+                details: details
+            };
+            auditLog.push(log);
+            localStorage.setItem('auditLog', JSON.stringify(auditLog));
+        }
+
+        function updateAudit() {
+            const tbody = document.getElementById('auditBody');
+            tbody.innerHTML = '';
+
+            const agentFilter = document.getElementById('auditAgent').value;
+            const actionFilter = document.getElementById('auditAction').value;
+
+            let filtered = auditLog;
+            if (agentFilter) filtered = filtered.filter(l => l.user === agentFilter);
+            if (actionFilter) filtered = filtered.filter(l => l.action === actionFilter);
+
+            filtered.reverse().slice(0, 100).forEach(log => {
+                const date = new Date(log.timestamp).toLocaleString('fr-FR');
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${date}</td>
+                    <td>${log.user}</td>
+                    <td>${log.action}</td>
+                    <td>${log.details}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Remplir la liste des agents
+            const agents = [...new Set(auditLog.map(l => l.user))];
+            const agentSelect = document.getElementById('auditAgent');
+            agentSelect.innerHTML = '<option value="">Tous les agents</option>' +
+                agents.map(a => `<option value="${a}">${a}</option>`).join('');
+        }
+
+        // ==================== RAPPORT ====================
+        function generateReport() {
+            const startDate = document.getElementById('reportStart').value;
+            const endDate = document.getElementById('reportEnd').value;
+
+            if (!startDate || !endDate) {
+                showAlert('Veuillez sélectionner les dates', 'danger');
+                return;
+            }
+
+            let filtered = allRecus.filter(r => !r.deleted && r.dateEmission >= startDate && r.dateEmission <= endDate);
+
+            const total = filtered.reduce((sum, r) => sum + r.montant, 0);
+            const ristourne = filtered.reduce((sum, r) => sum + r.ristourne, 0);
+
+            let html = `
+                <div style="border: 2px solid #1e3c72; padding: 40px; margin: 20px 0; background: #f9f9f9;">
+                    <h2 style="text-align: center; color: #1e3c72; margin-bottom: 30px;">📊 RAPPORT PROFESSIONNEL</h2>
+                    <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                        Chambre de Commerce du Niger
+                    </p>
+                    <hr style="margin: 20px 0; border: 1px solid #ddd;">
+                    
+                    <p><strong>Période:</strong> ${startDate} à ${endDate}</p>
+                    <p><strong>Date du rapport:</strong> ${new Date().toLocaleDateString('fr-FR')}</p>
+                    <p><strong>Établi par:</strong> ${currentUser}</p>
+
+                    <div style="background: white; padding: 20px; margin: 20px 0; border-left: 4px solid #2a5298;">
+                        <h3 style="color: #1e3c72; margin-bottom: 10px;">RÉSUMÉ FINANCIER</h3>
+                        <p><strong>Nombre de recettes:</strong> ${filtered.length}</p>
+                        <p style="font-size: 1.2em; color: #2a5298;"><strong>Montant total:</strong> ${total.toLocaleString('fr-FR')} FCFA</p>
+                        <p style="font-size: 1.2em; color: #f5576c;"><strong>Ristournes totales (15%):</strong> ${ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</p>
+                    </div>
+
+                    <h3 style="color: #1e3c72; margin-top: 30px; margin-bottom: 15px;">DÉTAILS PAR AGENT</h3>
+                    ${getAgentSummary(filtered)}
+
+                    <p style="text-align: center; margin-top: 40px; color: #999; font-size: 0.9em;">
+                        Document généré automatiquement - ${new Date().toLocaleString('fr-FR')}
+                    </p>
+                </div>
+            `;
+
+            document.getElementById('rapportContent').innerHTML = html;
+        }
+
+        function getAgentSummary(recus) {
+            const agents = {};
+            recus.forEach(r => {
+                if (!agents[r.agent]) {
+                    agents[r.agent] = { count: 0, montant: 0, ristourne: 0 };
+                }
+                agents[r.agent].count++;
+                agents[r.agent].montant += r.montant;
+                agents[r.agent].ristourne += r.ristourne;
+            });
+
+            let html = '<table style="width: 100%"><thead><tr style="background: #2a5298; color: white;"><th style="padding: 10px;">Agent</th><th style="padding: 10px;">Recettes</th><th style="padding: 10px;">Montant</th><th style="padding: 10px;">Ristournes</th></tr></thead><tbody>';
+
+            Object.keys(agents).forEach(agent => {
+                const data = agents[agent];
+                html += `<tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 10px;"><strong>${agent}</strong></td>
+                    <td style="padding: 10px;">${data.count}</td>
+                    <td style="padding: 10px; color: #2a5298; font-weight: bold;">${data.montant.toLocaleString('fr-FR')} FCFA</td>
+                    <td style="padding: 10px; color: #f5576c; font-weight: bold;">${data.ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            return html;
+        }
+
+        // ==================== UTILITAIRES ====================
+        function editRecu(id) {
+            const recu = allRecus.find(r => r.id === id);
+            if (!recu) return;
+
+            const newMontant = prompt(`Nouveau montant FCFA\n(Actuel: ${recu.montant})`, recu.montant);
+            if (newMontant === null) return;
+
+            const montantNum = parseFloat(newMontant);
+            if (isNaN(montantNum) || montantNum <= 0) {
+                showAlert('Montant invalide', 'danger');
+                return;
+            }
+
+            const newDemandeur = prompt(`Nouveau nom du demandeur\n(Actuel: ${recu.demandeur})`, recu.demandeur);
+            if (newDemandeur === null) return;
+
+            allRecus = allRecus.map(r => {
+                if (r.id === id) {
+                    return {
+                        ...r,
+                        montant: montantNum,
+                        ristourne: montantNum * 0.15,
+                        demandeur: newDemandeur
+                    };
+                }
+                return r;
+            });
+
+            localStorage.setItem('recus', JSON.stringify(allRecus));
+            logAction('modification', `Reçu N° ${recu.numRecu} - Nouveau montant: ${montantNum} FCFA`);
+            displayData();
+            updateDashboard();
+            showAlert('✅ Reçu modifié avec succès', 'success');
+        }
+
+        function deleteRecu(id) {
+            if (confirm('Êtes-vous sûr?')) {
+                allRecus = allRecus.map(r => r.id === id ? {...r, deleted: true} : r);
+                localStorage.setItem('recus', JSON.stringify(allRecus));
+                logAction('suppression', `Reçu supprimé`);
+                displayData();
+                updateDashboard();
+                showAlert('Reçu supprimé', 'success');
+            }
+        }
+
+        function exportData() {
+            const csv = 'Date,Numéro,Demandeur,Porteur,Agent,Montant,Ristourne\n';
+            const data = allRecus.filter(r => !r.deleted).map(r =>
+                `${r.dateEmission},${r.numRecu},"${r.demandeur}","${r.porteur}",${r.agent},${r.montant},${r.ristourne}`
+            ).join('\n');
+
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv + data);
+            link.download = 'recettes_export.csv';
+            link.click();
+        }
+
+        function printPage() {
+            window.print();
+        }
+
+        function setTodayDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateEmission').value = today;
+            document.getElementById('reportStart').value = today;
+            document.getElementById('reportEnd').value = today;
+        }
+
+        function openTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const btns = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            btns.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showAlert(message, type) {
+            const div = document.getElementById('alertMsg');
+            div.textContent = message;
+            div.className = `alert alert-${type}`;
+            div.classList.remove('hidden');
+            setTimeout(() => div.classList.add('hidden'), 3000);
+        }
+
+        // Autocomplete
+        document.getElementById('demandeur')?.addEventListener('input', (e) => {
+            showSuggestions(e.target.value, demandeurs, 'demandeurSuggestions', 'demandeur');
+        });
+
+        document.getElementById('porteur')?.addEventListener('input', (e) => {
+            showSuggestions(e.target.value, porteurs, 'porteurSuggestions', 'porteur');
+        });
+
+        function showSuggestions(val, list, elementId, inputId) {
+            const div = document.getElementById(elementId);
+            if (!val) {
+                div.classList.remove('show');
+                return;
+            }
+
+            const filtered = list.filter(item => 
+                item.toLowerCase().includes(val.toLowerCase())
+            );
+
+            if (filtered.length > 0) {
+                div.innerHTML = filtered.map(item => 
+                    `<div class="suggestion-item" onclick="selectSuggestion('${item}', '${inputId}')">${item}</div>`
+                ).join('');
+                div.classList.add('show');
+            } else {
+                div.classList.remove('show');
+            }
+        }
+
+        function selectSuggestion(value, inputId) {
+            document.getElementById(inputId).value = value;
+            document.getElementById(inputId + 'Suggestions').classList.remove('show');
+        }
+
+        // Init
+        const savedSession = localStorage.getItem('session');
+        if (savedSession) {
+            const session = JSON.parse(savedSession);
+            currentUser = session.username;
+            currentRole = session.role;
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('appSection').classList.remove('hidden');
+            document.getElementById('userDisplay').textContent = currentUser;
+            document.getElementById('roleDisplay').textContent = currentRole === 'admin' ? '🔑 ADMINISTRATEUR' : '👤 AGENT';
+
+            if (currentRole === 'admin') {
+                document.getElementById('dashboardKpis').classList.remove('hidden');
+                document.getElementById('tabDashboard').style.display = 'inline-block';
+                document.getElementById('tabUsers').style.display = 'inline-block';
+                document.getElementById('tabAudit').style.display = 'inline-block';
+                document.getElementById('tabRapport').style.display = 'inline-block';
+            }
+
+            loadAllData();
+        }
+    </script>
+</body>
+</html>
