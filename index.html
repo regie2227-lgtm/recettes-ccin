@@ -374,6 +374,64 @@
         .suggestion-item:hover {
             background: #e0e0e0;
         }
+
+        /* ==================== IMPRESSION ==================== */
+        @media print {
+            /* Masquer les boutons et éléments non-imprimables */
+            .btn-small, button, .tabs, .tab-btn, .header-info, #filterDateStart, #filterDateEnd, .btn-success {
+                display: none !important;
+            }
+
+            /* Masquer les colonnes indésirables du tableau */
+            table th:nth-child(3),  /* Date colonne (à garder) */
+            table td:nth-child(3)   /* Date data */
+            {
+                display: table-cell !important;
+            }
+
+            /* Masquer: Description, Agent et autres colonnes non-nécessaires */
+            /* Garder seulement: N°, Demandeur, Date, Montant, Ristournes */
+            
+            /* Pour le tableau de détails: masquer Agent et autres */
+            table thead tr th:nth-child(n+6),  /* Masquer colonnes après Ristournes */
+            table tbody tr td:nth-child(n+6)   /* Masquer colonnes après Ristournes */
+            {
+                display: none !important;
+            }
+
+            /* Format pour l'impression */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            table th, table td {
+                border: 1px solid #333;
+                padding: 8px;
+                text-align: left;
+            }
+
+            table th {
+                background: #f5f5f5;
+                font-weight: bold;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            /* Titre pour l'impression */
+            .header {
+                display: block !important;
+                page-break-after: avoid;
+            }
+        }
+        /* ==================== FIN IMPRESSION ==================== */
     </style>
 </head>
 <body>
