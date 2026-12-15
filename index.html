@@ -1,1354 +1,430 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RECETTES PRO - CHAMBRE DE COMMERCE DU NIGER</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            min-height: 100vh;
-            padding: 20px;
-            color: #333;
-        }
-
-        .header {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-left: 5px solid #2a5298;
-        }
-
-        .header h1 {
-            color: #1e3c72;
-            font-size: 2em;
-            margin-bottom: 5px;
-        }
-
-        .header-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #ddd;
-        }
-
-        .user-info {
-            font-size: 0.9em;
-            color: #666;
-        }
-
-        .user-info strong {
-            color: #1e3c72;
-        }
-
-        .login-container {
-            max-width: 500px;
-            margin: 80px auto;
-            background: white;
-            padding: 50px;
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            border-top: 5px solid #2a5298;
-        }
-
-        .login-container h2 {
-            text-align: center;
-            color: #1e3c72;
-            margin-bottom: 10px;
-            font-size: 1.8em;
-        }
-
-        .login-container .subtitle {
-            text-align: center;
-            color: #999;
-            margin-bottom: 30px;
-            font-size: 0.95em;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 1em;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #2a5298;
-            box-shadow: 0 0 8px rgba(42, 82, 152, 0.3);
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(30, 60, 114, 0.4);
-        }
-
-        .container {
-            max-width: 1800px;
-            margin: 0 auto;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .kpi-card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            text-align: center;
-            border-top: 4px solid #2a5298;
-        }
-
-        .kpi-card h3 {
-            color: #999;
-            font-size: 0.9em;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .kpi-value {
-            font-size: 2em;
-            font-weight: bold;
-            color: #1e3c72;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #ddd;
-        }
-
-        .tab-btn {
-            background: #f5f5f5;
-            border: none;
-            padding: 12px 20px;
-            cursor: pointer;
-            border-radius: 5px 5px 0 0;
-            font-weight: bold;
-            color: #666;
-            width: auto;
-        }
-
-        .tab-btn.active {
-            background: #2a5298;
-            color: white;
-        }
-
-        .tab-content {
-            display: none;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .section {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-
-        .section h2 {
-            color: #1e3c72;
-            margin-bottom: 20px;
-            border-bottom: 3px solid #2a5298;
-            padding-bottom: 10px;
-        }
-
-        .chart-container {
-            background: #f9f9f9;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-
-        th {
-            background: #2a5298;
-            color: white;
-            font-weight: bold;
-        }
-
-        tr:hover {
-            background: #f5f5f5;
-        }
-
-        .btn-logout {
-            background: #ff9800;
-            padding: 10px 20px;
-            width: auto;
-        }
-
-        .btn-small {
-            padding: 8px 15px;
-            font-size: 0.9em;
-            width: auto;
-            margin-right: 10px;
-            display: inline-block;
-        }
-
-        .btn-delete {
-            background: #ff6b6b;
-        }
-
-        .btn-success {
-            background: #4CAF50;
-        }
-
-        .doublon-badge {
-            background: #ff6b6b;
-            color: white;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-size: 0.8em;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-        }
-
-        .stat-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .stat-box h4 {
-            font-size: 0.9em;
-            opacity: 0.9;
-            margin-bottom: 10px;
-        }
-
-        .stat-box .value {
-            font-size: 1.8em;
-            font-weight: bold;
-        }
-
-        .alert {
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .alert-success {
-            background: #d4edda;
-            color: #155724;
-            border-left: 4px solid #28a745;
-        }
-
-        .alert-danger {
-            background: #f8d7da;
-            color: #721c24;
-            border-left: 4px solid #f5576c;
-        }
-
-        .alert-info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border-left: 4px solid #17a2b8;
-        }
-
-        @media (max-width: 1200px) {
-            .dashboard-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
-            .tabs {
-                flex-direction: column;
-            }
-        }
-
-        @media print {
-            body {
-                background: white;
-            }
-            .tabs, .tab-btn, .btn-logout {
-                display: none;
-            }
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .form-full {
-            grid-column: 1 / -1;
-        }
-
-        .suggestions {
-            background: #f5f5f5;
-            max-height: 150px;
-            overflow-y: auto;
-            border-radius: 5px;
-            margin-top: 5px;
-            display: none;
-        }
-
-        .suggestions.show {
-            display: block;
-        }
-
-        .suggestion-item {
-            padding: 8px 12px;
-            cursor: pointer;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .suggestion-item:hover {
-            background: #e0e0e0;
-        }
-
-        /* ==================== IMPRESSION ==================== */
-        @media print {
-            /* Masquer les boutons et éléments non-imprimables */
-            .btn-small, button, .tabs, .tab-btn, .header-info, #filterDateStart, #filterDateEnd, .btn-success {
-                display: none !important;
-            }
-
-            /* Masquer les colonnes indésirables du tableau */
-            table th:nth-child(3),  /* Date colonne (à garder) */
-            table td:nth-child(3)   /* Date data */
-            {
-                display: table-cell !important;
-            }
-
-            /* Masquer: Description, Agent et autres colonnes non-nécessaires */
-            /* Garder seulement: N°, Demandeur, Date, Montant, Ristournes */
-            
-            /* Pour le tableau de détails: masquer Agent et autres */
-            table thead tr th:nth-child(n+6),  /* Masquer colonnes après Ristournes */
-            table tbody tr td:nth-child(n+6)   /* Masquer colonnes après Ristournes */
-            {
-                display: none !important;
-            }
-
-            /* Format pour l'impression */
-            table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-
-            table th, table td {
-                border: 1px solid #333;
-                padding: 8px;
-                text-align: left;
-            }
-
-            table th {
-                background: #f5f5f5;
-                font-weight: bold;
-            }
-
-            body {
-                background: white;
-                color: black;
-            }
-
-            .section {
-                page-break-inside: avoid;
-            }
-
-            /* Titre pour l'impression */
-            .header {
-                display: block !important;
-                page-break-after: avoid;
-            }
-        }
-        /* ==================== FIN IMPRESSION ==================== */
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RECETTES PRO - CHAMBRE DE COMMERCE DU NIGER</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#1e3c72,#2a5298);min-height:100vh;padding:12px;color:#333}
+.hidden{display:none!important}
+.card{background:#fff;border-radius:10px;padding:18px;margin-bottom:14px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.login{max-width:420px;margin:60px auto}
+h1{color:#1e3c72;font-size:1.25em}
+h2{color:#1e3c72;font-size:1.1em;margin-bottom:12px;border-bottom:3px solid #2a5298;padding-bottom:6px}
+label{display:block;font-weight:bold;font-size:.85em;margin:8px 0 4px}
+input,select{width:100%;padding:10px;border:2px solid #ddd;border-radius:6px;font-size:1em}
+input:focus,select:focus{outline:0;border-color:#2a5298}
+button{padding:10px 16px;border:0;border-radius:6px;background:#2a5298;color:#fff;font-weight:bold;cursor:pointer;font-size:.95em}
+button.ok{background:#2e9e45}button.red{background:#e04848}button.gray{background:#888}button.sm{padding:5px 9px;font-size:.85em}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#f3f6fb;border-radius:10px;padding:12px;text-align:center;border-top:4px solid #2a5298}
+.kpi small{color:#777;font-size:.75em}.kpi b{display:block;font-size:1.2em;color:#1e3c72;margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:#dde5f3;color:#334}.tabs button.on{background:#fff;color:#1e3c72}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left;font-size:.9em}
+th{background:#2a5298;color:#fff}
+tr.dup{background:#ffe0e0;color:#b00020}
+.bd{background:#e04848;color:#fff;border-radius:3px;padding:1px 5px;font-size:.7em}
+.num{text-align:right;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.modal .card{width:100%;max-width:560px;max-height:95vh;overflow:auto;margin:0}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;color:#fff;z-index:99;max-width:90%}
+.t-ok{background:#2e9e45}.t-err{background:#e04848}
+#sync{font-size:.8em;color:#666}
+#pa{display:none}
+@media print{
+body{background:#fff;padding:0}
+body>*:not(#pa){display:none!important}
+#pa{display:block}
+th{background:#eee!important;color:#000!important}
+th,td{border:1px solid #333;font-size:12pt}
+}
+</style>
 </head>
 <body>
-    <!-- LOGIN -->
-    <div id="loginSection" class="login-container">
-        <h2>🏢 RECETTES PRO</h2>
-        <p class="subtitle">Chambre de Commerce du Niger</p>
-        <div class="form-group">
-            <label>👤 Nom d'utilisateur</label>
-            <input type="text" id="username" placeholder="Votre identifiant">
-        </div>
-        <div class="form-group">
-            <label>🔐 Mot de passe</label>
-            <input type="password" id="password" placeholder="Votre mot de passe">
-        </div>
-        <button onclick="login()">SE CONNECTER</button>
+
+<div id="login" class="card login">
+  <h1>🏢 RECETTES PRO</h1>
+  <p style="color:#888;margin:4px 0 10px">Chambre de Commerce du Niger</p>
+  <div id="loginForm">
+    <label>Utilisateur</label><input id="lu" autocomplete="username">
+    <label>Mot de passe</label><input id="lp" type="password" autocomplete="current-password">
+    <button style="width:100%;margin-top:12px" onclick="login()">Se connecter</button>
+  </div>
+  <div id="setupBox" class="hidden">
+    <p style="margin-bottom:6px"><b>Première installation</b> : créez le compte administrateur.</p>
+    <label>Nom de l'administrateur</label><input id="su" value="admin">
+    <label>Mot de passe (6 caractères minimum)</label><input id="sp" type="password" autocomplete="new-password">
+    <button class="ok" style="width:100%;margin-top:12px" onclick="setupAdmin()">Créer l'administrateur</button>
+  </div>
+  <p id="lerr" style="color:#e04848;margin-top:10px;min-height:1em"></p>
+</div>
+
+<div id="app" class="hidden">
+  <div class="card top">
+    <div><h1>RECETTES - CHAMBRE DE COMMERCE DU NIGER</h1><small>Ristournes aux agents du MT/AC</small> <span id="sync"></span></div>
+    <div>👤 <b id="who"></b> <button class="sm" onclick="myPw()">🔑</button> <button class="gray sm" onclick="logout()">Déconnexion</button></div>
+  </div>
+
+  <div class="tabs">
+    <button data-t="saisie" onclick="show('saisie')">📝 Saisie</button>
+    <button class="adm" data-t="dash" onclick="show('dash')">📊 Tableau de bord</button>
+    <button class="adm" data-t="users" onclick="show('users')">👥 Utilisateurs</button>
+    <button class="adm" data-t="audit" onclick="show('audit')">📋 Audit</button>
+    <button class="adm" data-t="rapport" onclick="show('rapport')">📄 Rapport</button>
+  </div>
+
+  <div id="t-saisie" class="tab">
+    <div class="card">
+      <h2>Nouvelle saisie</h2>
+      <div class="row">
+        <div><label>N° du reçu *</label><input id="n"></div>
+        <div><label>Date d'émission *</label><input id="d" type="date"></div>
+        <div><label>Nom du demandeur *</label><input id="dem" list="dl1" autocomplete="off"></div>
+        <div><label>Nom du porteur (optionnel)</label><input id="por" list="dl2" autocomplete="off"></div>
+        <div><label>Montant (FCFA) *</label><input id="m" type="number" min="0"></div>
+        <div><label>Description (optionnel)</label><input id="desc"></div>
+      </div>
+      <datalist id="dl1"></datalist><datalist id="dl2"></datalist>
+      <div class="bar"><button class="ok" onclick="add()">✅ Enregistrer</button></div>
     </div>
-
-    <!-- APP -->
-    <div id="appSection" class="hidden">
-        <div class="header">
-            <h1>🏢 RECETTES - CHAMBRE DE COMMERCE DU NIGER</h1>
-            <p>Ristournes aux agents du MT/AC - Version Professionnelle</p>
-            <div class="header-info">
-                <div class="user-info">
-                    👤 <strong id="userDisplay"></strong> | 🔐 <strong id="roleDisplay"></strong>
-                </div>
-                <div>
-                    <button class="btn-logout" onclick="logout()">🚪 DÉCONNEXION</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="container">
-            <!-- DASHBOARD KPIs -->
-            <div id="dashboardKpis" class="dashboard-grid hidden">
-                <div class="kpi-card">
-                    <h3>Total Montant</h3>
-                    <div class="kpi-value" id="kpiTotal">0 FCFA</div>
-                </div>
-                <div class="kpi-card">
-                    <h3>Total Ristournes</h3>
-                    <div class="kpi-value" id="kpiRistourne">0 FCFA</div>
-                </div>
-                <div class="kpi-card">
-                    <h3>Nombre Recettes</h3>
-                    <div class="kpi-value" id="kpiCount">0</div>
-                </div>
-                <div class="kpi-card">
-                    <h3>Doublons</h3>
-                    <div class="kpi-value" id="kpiDoublons">0</div>
-                </div>
-            </div>
-
-            <!-- TABS -->
-            <div class="tabs">
-                <button class="tab-btn active" onclick="openTab('saisie')">📝 SAISIE</button>
-                <button class="tab-btn" id="tabDashboard" onclick="openTab('dashboard')">📊 TABLEAU DE BORD</button>
-                <button class="tab-btn" id="tabUsers" onclick="openTab('users')">👥 UTILISATEURS</button>
-                <button class="tab-btn" id="tabAudit" onclick="openTab('audit')">📋 AUDIT</button>
-                <button class="tab-btn" id="tabRapport" onclick="openTab('rapport')">📄 RAPPORT</button>
-            </div>
-
-            <!-- TAB: SAISIE -->
-            <div id="saisie" class="tab-content active">
-                <div class="section">
-                    <h2>📝 Nouvelle saisie de reçu</h2>
-                    
-                    <div id="alertMsg" class="hidden"></div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Numéro du reçu *</label>
-                            <input type="text" id="numRecu" placeholder="Ex: 001">
-                        </div>
-                        <div class="form-group">
-                            <label>Date d'émission *</label>
-                            <input type="date" id="dateEmission">
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Nom du demandeur *</label>
-                            <input type="text" id="demandeur" placeholder="Tapez le nom">
-                            <div id="demandeurSuggestions" class="suggestions"></div>
-                        </div>
-                        <div class="form-group">
-                            <label>Nom du porteur *</label>
-                            <input type="text" id="porteur" placeholder="Tapez le nom">
-                            <div id="porteurSuggestions" class="suggestions"></div>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Montant (FCFA) *</label>
-                            <input type="number" id="montant" placeholder="0" min="0">
-                        </div>
-                        <div class="form-group">
-                            <label>Description</label>
-                            <input type="text" id="description" placeholder="Notes optionnelles">
-                        </div>
-                    </div>
-
-                    <button onclick="saisirRecu()" class="btn-success" style="width: auto; padding: 12px 30px; font-size: 1.1em;">✅ ENREGISTRER</button>
-                </div>
-
-                <!-- LISTE RECETTES AGENT -->
-                <div class="section" id="myRecusSection" class="hidden">
-                    <h2>📋 Mes recettes</h2>
-                    <div class="stats-grid">
-                        <div class="stat-box">
-                            <h4>Montant Total</h4>
-                            <div class="value" id="myTotal">0 FCFA</div>
-                        </div>
-                        <div class="stat-box">
-                            <h4>Ristournes (15%)</h4>
-                            <div class="value" id="myRistourne">0 FCFA</div>
-                        </div>
-                        <div class="stat-box">
-                            <h4>Nombre Recettes</h4>
-                            <div class="value" id="myCount">0</div>
-                        </div>
-                    </div>
-                    <div id="myRecusList"></div>
-                </div>
-            </div>
-
-            <!-- TAB: DASHBOARD -->
-            <div id="dashboard" class="tab-content">
-                <div class="section">
-                    <h2>📊 TABLEAU DE BORD ADMINISTRATEUR</h2>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Période - Du:</label>
-                            <input type="date" id="filterDateStart" onchange="updateDashboard()">
-                        </div>
-                        <div class="form-group">
-                            <label>Au:</label>
-                            <input type="date" id="filterDateEnd" onchange="updateDashboard()">
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom: 20px;">
-                        <button class="btn-small btn-success" onclick="clearFilter()">🔄 Réinitialiser</button>
-                        <button class="btn-small" onclick="exportData()">📥 Exporter CSV</button>
-                        <button class="btn-small" onclick="printPage()">📄 Imprimer</button>
-                    </div>
-
-                    <h3 style="margin-top: 30px; margin-bottom: 15px;">Résumé par période</h3>
-                    <div class="table-container">
-                        <table id="summaryTable">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Nbre Recettes</th>
-                                    <th>Montant Total</th>
-                                    <th>Ristournes Total</th>
-                                    <th>Agents</th>
-                                </tr>
-                            </thead>
-                            <tbody id="summaryBody"></tbody>
-                        </table>
-                    </div>
-
-                    <h3 style="margin-top: 30px; margin-bottom: 15px;">Détails des recettes</h3>
-                    <div id="recusList"></div>
-                </div>
-            </div>
-
-            <!-- TAB: UTILISATEURS -->
-            <div id="users" class="tab-content">
-                <div class="section">
-                    <h2>👥 GESTION DES UTILISATEURS</h2>
-                    
-                    <div id="adminOnly" class="hidden">
-                        <h3 style="margin-bottom: 15px;">Créer un nouvel agent</h3>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Nom de l'agent *</label>
-                                <input type="text" id="newUserName" placeholder="Ex: Agent01">
-                            </div>
-                            <div class="form-group">
-                                <label>Mot de passe *</label>
-                                <input type="password" id="newUserPassword" placeholder="Mot de passe">
-                            </div>
-                        </div>
-                        <button onclick="createUser()" class="btn-success" style="width: auto;">➕ CRÉER L'AGENT</button>
-
-                        <h3 style="margin-top: 30px; margin-bottom: 15px;">Liste des agents</h3>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Nom</th>
-                                    <th>Rôle</th>
-                                    <th>Date Création</th>
-                                    <th>Recettes Saisies</th>
-                                    <th>Montant Total</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="usersTable"></tbody>
-                        </table>
-                    </div>
-
-                    <div id="agentOnly" class="hidden">
-                        <p style="text-align: center; color: #999; padding: 30px;">
-                            👤 Vous êtes agent. Vous ne pouvez pas gérer les utilisateurs.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB: AUDIT -->
-            <div id="audit" class="tab-content">
-                <div class="section">
-                    <h2>📋 HISTORIQUE ET AUDIT</h2>
-                    
-                    <div class="form-row" style="margin-bottom: 20px;">
-                        <div class="form-group">
-                            <label>Filtrer par agent:</label>
-                            <select id="auditAgent" onchange="updateAudit()">
-                                <option value="">Tous les agents</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Filtrer par action:</label>
-                            <select id="auditAction" onchange="updateAudit()">
-                                <option value="">Toutes les actions</option>
-                                <option value="saisie">Nouvelle saisie</option>
-                                <option value="suppression">Suppression</option>
-                                <option value="connexion">Connexion</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date/Heure</th>
-                                <th>Utilisateur</th>
-                                <th>Action</th>
-                                <th>Détails</th>
-                            </tr>
-                        </thead>
-                        <tbody id="auditBody"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- TAB: RAPPORT -->
-            <div id="rapport" class="tab-content">
-                <div class="section" id="rapportSection">
-                    <h2>📄 RAPPORT PROFESSIONNEL</h2>
-                    
-                    <div class="form-row" style="margin-bottom: 20px;">
-                        <div class="form-group">
-                            <label>Date de début:</label>
-                            <input type="date" id="reportStart">
-                        </div>
-                        <div class="form-group">
-                            <label>Date de fin:</label>
-                            <input type="date" id="reportEnd">
-                        </div>
-                    </div>
-
-                    <button onclick="generateReport()" class="btn-success" style="width: auto; margin-bottom: 20px;">📋 GÉNÉRER RAPPORT</button>
-
-                    <div id="rapportContent"></div>
-                </div>
-            </div>
-        </div>
+    <div id="mine" class="card">
+      <h2>Mes recettes</h2>
+      <div id="mk" class="kpis"></div>
+      <div class="bar"><button class="sm" onclick="printMine()">🖨️ Imprimer</button></div>
+      <div id="mt" class="wrap"></div>
     </div>
-
-    <script>
-        let currentUser = null;
-        let currentRole = null;
-        let allRecus = [];
-        let allUsers = [];
-        let auditLog = [];
-        let demandeurs = [];
-        let porteurs = [];
-
-        // ==================== AUTHENTIFICATION ====================
-        function login() {
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-
-            if (!username || !password) {
-                alert('Veuillez remplir tous les champs');
-                return;
-            }
-
-            let users = JSON.parse(localStorage.getItem('users') || '[]');
-            
-            if (!users.length) {
-                users = [
-                    { id: 1, username: 'admin', password: 'admin123', role: 'admin', createdAt: new Date().toISOString() }
-                ];
-                localStorage.setItem('users', JSON.stringify(users));
-            }
-
-            const user = users.find(u => u.username === username && u.password === password);
-
-            if (!user) {
-                alert('Identifiants incorrects');
-                return;
-            }
-
-            currentUser = username;
-            currentRole = user.role;
-            localStorage.setItem('session', JSON.stringify({ username, role: user.role }));
-
-            logAction('connexion', `${username} s'est connecté(e)`);
-
-            document.getElementById('loginSection').classList.add('hidden');
-            document.getElementById('appSection').classList.remove('hidden');
-            document.getElementById('userDisplay').textContent = username;
-            document.getElementById('roleDisplay').textContent = currentRole === 'admin' ? '🔑 ADMINISTRATEUR' : '👤 AGENT';
-
-            if (currentRole === 'admin') {
-                document.getElementById('tabDashboard').style.display = 'inline-block';
-                document.getElementById('tabUsers').style.display = 'inline-block';
-                document.getElementById('tabAudit').style.display = 'inline-block';
-                document.getElementById('tabRapport').style.display = 'inline-block';
-                document.getElementById('dashboardKpis').classList.remove('hidden');
-                document.getElementById('adminOnly').classList.remove('hidden');
-                document.getElementById('agentOnly').classList.add('hidden');
-                document.getElementById('myRecusSection').classList.add('hidden');
-            } else {
-                document.getElementById('tabDashboard').style.display = 'none';
-                document.getElementById('tabUsers').style.display = 'none';
-                document.getElementById('tabAudit').style.display = 'none';
-                document.getElementById('tabRapport').style.display = 'none';
-                document.getElementById('adminOnly').classList.add('hidden');
-                document.getElementById('agentOnly').classList.remove('hidden');
-                document.getElementById('myRecusSection').classList.remove('hidden');
-            }
-
-            loadAllData();
-        }
-
-        function logout() {
-            logAction('déconnexion', `${currentUser} s'est déconnecté(e)`);
-            currentUser = null;
-            currentRole = null;
-            localStorage.removeItem('session');
-            document.getElementById('loginSection').classList.remove('hidden');
-            document.getElementById('appSection').classList.add('hidden');
-            document.getElementById('username').value = '';
-            document.getElementById('password').value = '';
-        }
-
-        // ==================== GESTION DES DONNÉES ====================
-        function loadAllData() {
-            allRecus = JSON.parse(localStorage.getItem('recus') || '[]');
-            allUsers = JSON.parse(localStorage.getItem('users') || '[]');
-            auditLog = JSON.parse(localStorage.getItem('auditLog') || '[]');
-            demandeurs = JSON.parse(localStorage.getItem('demandeurs') || '[]');
-            porteurs = JSON.parse(localStorage.getItem('porteurs') || '[]');
-
-            setTodayDate();
-            displayData();
-            updateDashboard();
-            updateAudit();
-            loadUsersTable();
-        }
-
-        // ==================== SAISIE REÇU ====================
-        function saisirRecu() {
-            const numRecu = document.getElementById('numRecu').value;
-            const demandeur = document.getElementById('demandeur').value;
-            const porteur = document.getElementById('porteur').value;
-            const dateEmission = document.getElementById('dateEmission').value;
-            const montant = parseFloat(document.getElementById('montant').value);
-            const description = document.getElementById('description').value;
-
-            if (!numRecu || !demandeur || !dateEmission || !montant) {
-                showAlert('Veuillez remplir tous les champs obligatoires', 'danger');
-                return;
-            }
-
-            const doublon = allRecus.some(r => r.numRecu === numRecu && !r.deleted);
-
-            const recu = {
-                id: Date.now().toString(),
-                numRecu,
-                demandeur,
-                porteur,
-                dateEmission,
-                montant,
-                description,
-                ristourne: montant * 0.15,
-                agent: currentUser,
-                dateCreation: new Date().toISOString(),
-                doublon: doublon,
-                deleted: false
-            };
-
-            allRecus.push(recu);
-            localStorage.setItem('recus', JSON.stringify(allRecus));
-
-            addDemandeur(demandeur);
-            addPorteur(porteur);
-
-            logAction('saisie', `N° ${numRecu} - ${montant} FCFA - ${doublon ? 'DOUBLON DÉTECTÉ' : 'OK'}`);
-
-            document.getElementById('numRecu').value = '';
-            document.getElementById('demandeur').value = '';
-            document.getElementById('porteur').value = '';
-            document.getElementById('montant').value = '';
-            document.getElementById('description').value = '';
-
-            showAlert(
-                doublon ? '⚠️ ATTENTION: Numéro en doublon détecté!' : '✅ Reçu enregistré avec succès',
-                doublon ? 'danger' : 'success'
-            );
-
-            displayData();
-            updateDashboard();
-        }
-
-        function addDemandeur(val) {
-            if (val && !demandeurs.includes(val)) {
-                demandeurs.push(val);
-                localStorage.setItem('demandeurs', JSON.stringify(demandeurs));
-            }
-        }
-
-        function addPorteur(val) {
-            if (val && !porteurs.includes(val)) {
-                porteurs.push(val);
-                localStorage.setItem('porteurs', JSON.stringify(porteurs));
-            }
-        }
-
-        // ==================== AFFICHAGE ====================
-        function displayData() {
-            if (currentRole === 'agent') {
-                displayMyRecus();
-            } else {
-                displaySummary();
-                displayRecus();
-            }
-        }
-
-        function displayMyRecus() {
-            const list = document.getElementById('myRecusList');
-            let myRecus = allRecus.filter(r => r.agent === currentUser && !r.deleted);
-
-            let html = '<table><thead><tr><th>N°</th><th>Demandeur</th><th>Date</th><th>Montant</th><th>Ristourne</th><th>Actions</th></tr></thead><tbody>';
-
-            myRecus.forEach(r => {
-                html += `<tr>
-                    <td>${r.numRecu}</td>
-                    <td>${r.demandeur}</td>
-                    <td>${r.dateEmission}</td>
-                    <td style="font-weight: bold; color: #2a5298;">${r.montant.toLocaleString('fr-FR')} FCFA</td>
-                    <td style="color: #f5576c; font-weight: bold;">${r.ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
-                    <td><button class="btn-small btn-delete" onclick="deleteRecu('${r.id}')">🗑️</button></td>
-                </tr>`;
-            });
-
-            html += '</tbody></table>';
-            list.innerHTML = html;
-
-            const total = myRecus.reduce((sum, r) => sum + r.montant, 0);
-            const ristourne = myRecus.reduce((sum, r) => sum + r.ristourne, 0);
-
-            document.getElementById('myTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
-            document.getElementById('myRistourne').textContent = ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' FCFA';
-            document.getElementById('myCount').textContent = myRecus.length;
-        }
-
-        function displaySummary() {
-            const tbody = document.getElementById('summaryBody');
-            tbody.innerHTML = '';
-
-            let filtered = allRecus.filter(r => !r.deleted);
-            const filterDateStart = document.getElementById('filterDateStart').value;
-            const filterDateEnd = document.getElementById('filterDateEnd').value;
-            
-            if (filterDateStart && filterDateEnd) {
-                filtered = filtered.filter(r => r.dateEmission >= filterDateStart && r.dateEmission <= filterDateEnd);
-            } else if (filterDateStart) {
-                filtered = filtered.filter(r => r.dateEmission >= filterDateStart);
-            } else if (filterDateEnd) {
-                filtered = filtered.filter(r => r.dateEmission <= filterDateEnd);
-            }
-
-            const grouped = {};
-            filtered.forEach(r => {
-                if (!grouped[r.dateEmission]) {
-                    grouped[r.dateEmission] = {
-                        count: 0,
-                        montantTotal: 0,
-                        ristourneTotal: 0,
-                        agents: new Set()
-                    };
-                }
-                grouped[r.dateEmission].count++;
-                grouped[r.dateEmission].montantTotal += r.montant;
-                grouped[r.dateEmission].ristourneTotal += r.ristourne;
-                grouped[r.dateEmission].agents.add(r.agent);
-            });
-
-            Object.keys(grouped).sort().reverse().forEach(date => {
-                const data = grouped[date];
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td><strong>${date}</strong></td>
-                    <td>${data.count}</td>
-                    <td style="font-weight: bold; color: #2a5298;">${data.montantTotal.toLocaleString('fr-FR')} FCFA</td>
-                    <td style="color: #f5576c; font-weight: bold;">${data.ristourneTotal.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
-                    <td>${Array.from(data.agents).join(', ')}</td>
-                `;
-                tbody.appendChild(row);
-            });
-        }
-
-        function displayRecus() {
-            const list = document.getElementById('recusList');
-            let filtered = allRecus.filter(r => !r.deleted).sort((a, b) => parseInt(a.numRecu) - parseInt(b.numRecu));
-            
-            const filterDateStart = document.getElementById('filterDateStart').value;
-            const filterDateEnd = document.getElementById('filterDateEnd').value;
-            
-            if (filterDateStart && filterDateEnd) {
-                filtered = filtered.filter(r => r.dateEmission >= filterDateStart && r.dateEmission <= filterDateEnd);
-            } else if (filterDateStart) {
-                filtered = filtered.filter(r => r.dateEmission >= filterDateStart);
-            } else if (filterDateEnd) {
-                filtered = filtered.filter(r => r.dateEmission <= filterDateEnd);
-            }
-
-            let html = '<table><thead><tr><th>N°</th><th>Demandeur</th><th>Date</th><th>Montant</th><th>Ristourne</th>' + (currentRole === 'admin' ? '<th>Actions</th>' : '') + '</tr></thead><tbody>';
-
-            filtered.forEach(r => {
-                const rowClass = r.doublon ? ' style="background: #ffe0e0;"' : '';
-                const doublon = r.doublon ? ` <span class="doublon-badge">DOUBLON</span>` : '';
-                const actionBtn = currentRole === 'admin' ? `<td><button class="btn-small" style="background: #4CAF50; margin-right: 5px;" onclick="editRecu('${r.id}')">✏️</button> <button class="btn-small btn-delete" onclick="deleteRecu('${r.id}')">🗑️</button></td>` : '';
-                html += `<tr${rowClass}>
-                    <td><strong>${r.numRecu}${doublon}</strong></td>
-                    <td>${r.demandeur}</td>
-                    <td>${r.dateEmission}</td>
-                    <td style="color: #2a5298; font-weight: bold;">${r.montant.toLocaleString('fr-FR')} FCFA</td>
-                    <td style="color: #f5576c; font-weight: bold;">${r.ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
-                    ${actionBtn}
-                </tr>`;
-            });
-
-            html += '</tbody></table>';
-            list.innerHTML = html;
-        }
-
-        // ==================== DASHBOARD ====================
-        function updateDashboard() {
-            let filtered = allRecus.filter(r => !r.deleted);
-            const filterDateStart = document.getElementById('filterDateStart').value;
-            const filterDateEnd = document.getElementById('filterDateEnd').value;
-            
-            if (filterDateStart && filterDateEnd) {
-                filtered = filtered.filter(r => r.dateEmission >= filterDateStart && r.dateEmission <= filterDateEnd);
-            } else if (filterDateStart) {
-                filtered = filtered.filter(r => r.dateEmission >= filterDateStart);
-            } else if (filterDateEnd) {
-                filtered = filtered.filter(r => r.dateEmission <= filterDateEnd);
-            }
-
-            const total = filtered.reduce((sum, r) => sum + r.montant, 0);
-            const ristourne = filtered.reduce((sum, r) => sum + r.ristourne, 0);
-            const doublons = filtered.filter(r => r.doublon).length;
-
-            document.getElementById('kpiTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
-            document.getElementById('kpiRistourne').textContent = ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' FCFA';
-            document.getElementById('kpiCount').textContent = filtered.length;
-            document.getElementById('kpiDoublons').textContent = doublons;
-
-            displaySummary();
-            displayRecus();
-        }
-
-        function clearFilter() {
-            document.getElementById('filterDateStart').value = '';
-            document.getElementById('filterDateEnd').value = '';
-            updateDashboard();
-        }
-
-        // ==================== UTILISATEURS ====================
-        function createUser() {
-            const username = document.getElementById('newUserName').value;
-            const password = document.getElementById('newUserPassword').value;
-
-            if (!username || !password) {
-                showAlert('Veuillez remplir tous les champs', 'danger');
-                return;
-            }
-
-            if (allUsers.some(u => u.username === username)) {
-                showAlert('Cet utilisateur existe déjà', 'danger');
-                return;
-            }
-
-            const newUser = {
-                id: Date.now(),
-                username,
-                password,
-                role: 'agent',
-                createdAt: new Date().toISOString()
-            };
-
-            allUsers.push(newUser);
-            localStorage.setItem('users', JSON.stringify(allUsers));
-
-            logAction('création_user', `Agent créé: ${username}`);
-
-            document.getElementById('newUserName').value = '';
-            document.getElementById('newUserPassword').value = '';
-
-            showAlert(`✅ Agent "${username}" créé avec succès`, 'success');
-            loadUsersTable();
-        }
-
-        function loadUsersTable() {
-            const tbody = document.getElementById('usersTable');
-            tbody.innerHTML = '';
-
-            allUsers.filter(u => u.role === 'agent').forEach(user => {
-                const userRecus = allRecus.filter(r => r.agent === user.username && !r.deleted);
-                const montantTotal = userRecus.reduce((sum, r) => sum + r.montant, 0);
-
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${user.username}</td>
-                    <td><strong>AGENT</strong></td>
-                    <td>${new Date(user.createdAt).toLocaleDateString('fr-FR')}</td>
-                    <td>${userRecus.length}</td>
-                    <td style="color: #2a5298; font-weight: bold;">${montantTotal.toLocaleString('fr-FR')} FCFA</td>
-                    <td><button class="btn-small btn-delete" onclick="deleteUser('${user.username}')">🗑️ Supprimer</button></td>
-                `;
-                tbody.appendChild(row);
-            });
-        }
-
-        function deleteUser(username) {
-            if (!confirm(`Êtes-vous sûr de vouloir supprimer l'agent "${username}" ?`)) return;
-
-            allUsers = allUsers.filter(u => u.username !== username);
-            localStorage.setItem('users', JSON.stringify(allUsers));
-
-            logAction('suppression_user', `Agent supprimé: ${username}`);
-            showAlert(`Agent supprimé`, 'success');
-            loadUsersTable();
-        }
-
-        // ==================== AUDIT ====================
-        function logAction(action, details) {
-            const log = {
-                timestamp: new Date().toISOString(),
-                user: currentUser || 'Système',
-                action: action,
-                details: details
-            };
-            auditLog.push(log);
-            localStorage.setItem('auditLog', JSON.stringify(auditLog));
-        }
-
-        function updateAudit() {
-            const tbody = document.getElementById('auditBody');
-            tbody.innerHTML = '';
-
-            const agentFilter = document.getElementById('auditAgent').value;
-            const actionFilter = document.getElementById('auditAction').value;
-
-            let filtered = auditLog;
-            if (agentFilter) filtered = filtered.filter(l => l.user === agentFilter);
-            if (actionFilter) filtered = filtered.filter(l => l.action === actionFilter);
-
-            filtered.reverse().slice(0, 100).forEach(log => {
-                const date = new Date(log.timestamp).toLocaleString('fr-FR');
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${date}</td>
-                    <td>${log.user}</td>
-                    <td>${log.action}</td>
-                    <td>${log.details}</td>
-                `;
-                tbody.appendChild(row);
-            });
-
-            // Remplir la liste des agents
-            const agents = [...new Set(auditLog.map(l => l.user))];
-            const agentSelect = document.getElementById('auditAgent');
-            agentSelect.innerHTML = '<option value="">Tous les agents</option>' +
-                agents.map(a => `<option value="${a}">${a}</option>`).join('');
-        }
-
-        // ==================== RAPPORT ====================
-        function generateReport() {
-            const startDate = document.getElementById('reportStart').value;
-            const endDate = document.getElementById('reportEnd').value;
-
-            if (!startDate || !endDate) {
-                showAlert('Veuillez sélectionner les dates', 'danger');
-                return;
-            }
-
-            let filtered = allRecus.filter(r => !r.deleted && r.dateEmission >= startDate && r.dateEmission <= endDate);
-
-            const total = filtered.reduce((sum, r) => sum + r.montant, 0);
-            const ristourne = filtered.reduce((sum, r) => sum + r.ristourne, 0);
-
-            let html = `
-                <div style="border: 2px solid #1e3c72; padding: 40px; margin: 20px 0; background: #f9f9f9;">
-                    <h2 style="text-align: center; color: #1e3c72; margin-bottom: 30px;">📊 RAPPORT PROFESSIONNEL</h2>
-                    <p style="text-align: center; color: #666; margin-bottom: 20px;">
-                        Chambre de Commerce du Niger
-                    </p>
-                    <hr style="margin: 20px 0; border: 1px solid #ddd;">
-                    
-                    <p><strong>Période:</strong> ${startDate} à ${endDate}</p>
-                    <p><strong>Date du rapport:</strong> ${new Date().toLocaleDateString('fr-FR')}</p>
-                    <p><strong>Établi par:</strong> ${currentUser}</p>
-
-                    <div style="background: white; padding: 20px; margin: 20px 0; border-left: 4px solid #2a5298;">
-                        <h3 style="color: #1e3c72; margin-bottom: 10px;">RÉSUMÉ FINANCIER</h3>
-                        <p><strong>Nombre de recettes:</strong> ${filtered.length}</p>
-                        <p style="font-size: 1.2em; color: #2a5298;"><strong>Montant total:</strong> ${total.toLocaleString('fr-FR')} FCFA</p>
-                        <p style="font-size: 1.2em; color: #f5576c;"><strong>Ristournes totales (15%):</strong> ${ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</p>
-                    </div>
-
-                    <h3 style="color: #1e3c72; margin-top: 30px; margin-bottom: 15px;">DÉTAILS PAR AGENT</h3>
-                    ${getAgentSummary(filtered)}
-
-                    <p style="text-align: center; margin-top: 40px; color: #999; font-size: 0.9em;">
-                        Document généré automatiquement - ${new Date().toLocaleString('fr-FR')}
-                    </p>
-                </div>
-            `;
-
-            document.getElementById('rapportContent').innerHTML = html;
-        }
-
-        function getAgentSummary(recus) {
-            const agents = {};
-            recus.forEach(r => {
-                if (!agents[r.agent]) {
-                    agents[r.agent] = { count: 0, montant: 0, ristourne: 0 };
-                }
-                agents[r.agent].count++;
-                agents[r.agent].montant += r.montant;
-                agents[r.agent].ristourne += r.ristourne;
-            });
-
-            let html = '<table style="width: 100%"><thead><tr style="background: #2a5298; color: white;"><th style="padding: 10px;">Agent</th><th style="padding: 10px;">Recettes</th><th style="padding: 10px;">Montant</th><th style="padding: 10px;">Ristournes</th></tr></thead><tbody>';
-
-            Object.keys(agents).forEach(agent => {
-                const data = agents[agent];
-                html += `<tr style="border-bottom: 1px solid #ddd;">
-                    <td style="padding: 10px;"><strong>${agent}</strong></td>
-                    <td style="padding: 10px;">${data.count}</td>
-                    <td style="padding: 10px; color: #2a5298; font-weight: bold;">${data.montant.toLocaleString('fr-FR')} FCFA</td>
-                    <td style="padding: 10px; color: #f5576c; font-weight: bold;">${data.ristourne.toLocaleString('fr-FR', {maximumFractionDigits: 0})} FCFA</td>
-                </tr>`;
-            });
-
-            html += '</tbody></table>';
-            return html;
-        }
-
-        // ==================== UTILITAIRES ====================
-        function editRecu(id) {
-            const recu = allRecus.find(r => r.id === id);
-            if (!recu) return;
-
-            const newMontant = prompt(`Nouveau montant FCFA\n(Actuel: ${recu.montant})`, recu.montant);
-            if (newMontant === null) return;
-
-            const montantNum = parseFloat(newMontant);
-            if (isNaN(montantNum) || montantNum <= 0) {
-                showAlert('Montant invalide', 'danger');
-                return;
-            }
-
-            const newDemandeur = prompt(`Nouveau nom du demandeur\n(Actuel: ${recu.demandeur})`, recu.demandeur);
-            if (newDemandeur === null) return;
-
-            allRecus = allRecus.map(r => {
-                if (r.id === id) {
-                    return {
-                        ...r,
-                        montant: montantNum,
-                        ristourne: montantNum * 0.15,
-                        demandeur: newDemandeur
-                    };
-                }
-                return r;
-            });
-
-            localStorage.setItem('recus', JSON.stringify(allRecus));
-            logAction('modification', `Reçu N° ${recu.numRecu} - Nouveau montant: ${montantNum} FCFA`);
-            displayData();
-            updateDashboard();
-            showAlert('✅ Reçu modifié avec succès', 'success');
-        }
-
-        function deleteRecu(id) {
-            if (confirm('Êtes-vous sûr?')) {
-                allRecus = allRecus.map(r => r.id === id ? {...r, deleted: true} : r);
-                localStorage.setItem('recus', JSON.stringify(allRecus));
-                logAction('suppression', `Reçu supprimé`);
-                displayData();
-                updateDashboard();
-                showAlert('Reçu supprimé', 'success');
-            }
-        }
-
-        function exportData() {
-            const csv = 'Date,Numéro,Demandeur,Porteur,Agent,Montant,Ristourne\n';
-            const data = allRecus.filter(r => !r.deleted).map(r =>
-                `${r.dateEmission},${r.numRecu},"${r.demandeur}","${r.porteur}",${r.agent},${r.montant},${r.ristourne}`
-            ).join('\n');
-
-            const link = document.createElement('a');
-            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv + data);
-            link.download = 'recettes_export.csv';
-            link.click();
-        }
-
-        function printPage() {
-            window.print();
-        }
-
-        function setTodayDate() {
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('dateEmission').value = today;
-            document.getElementById('reportStart').value = today;
-            document.getElementById('reportEnd').value = today;
-        }
-
-        function openTab(tabName) {
-            const tabs = document.querySelectorAll('.tab-content');
-            const btns = document.querySelectorAll('.tab-btn');
-
-            tabs.forEach(tab => tab.classList.remove('active'));
-            btns.forEach(btn => btn.classList.remove('active'));
-
-            document.getElementById(tabName).classList.add('active');
-            event.target.classList.add('active');
-        }
-
-        function showAlert(message, type) {
-            const div = document.getElementById('alertMsg');
-            div.textContent = message;
-            div.className = `alert alert-${type}`;
-            div.classList.remove('hidden');
-            setTimeout(() => div.classList.add('hidden'), 3000);
-        }
-
-        // Autocomplete
-        document.getElementById('demandeur')?.addEventListener('input', (e) => {
-            showSuggestions(e.target.value, demandeurs, 'demandeurSuggestions', 'demandeur');
-        });
-
-        document.getElementById('porteur')?.addEventListener('input', (e) => {
-            showSuggestions(e.target.value, porteurs, 'porteurSuggestions', 'porteur');
-        });
-
-        function showSuggestions(val, list, elementId, inputId) {
-            const div = document.getElementById(elementId);
-            if (!val) {
-                div.classList.remove('show');
-                return;
-            }
-
-            const filtered = list.filter(item => 
-                item.toLowerCase().includes(val.toLowerCase())
-            );
-
-            if (filtered.length > 0) {
-                div.innerHTML = filtered.map(item => 
-                    `<div class="suggestion-item" onclick="selectSuggestion('${item}', '${inputId}')">${item}</div>`
-                ).join('');
-                div.classList.add('show');
-            } else {
-                div.classList.remove('show');
-            }
-        }
-
-        function selectSuggestion(value, inputId) {
-            document.getElementById(inputId).value = value;
-            document.getElementById(inputId + 'Suggestions').classList.remove('show');
-        }
-
-        // Init
-        const savedSession = localStorage.getItem('session');
-        if (savedSession) {
-            const session = JSON.parse(savedSession);
-            currentUser = session.username;
-            currentRole = session.role;
-            document.getElementById('loginSection').classList.add('hidden');
-            document.getElementById('appSection').classList.remove('hidden');
-            document.getElementById('userDisplay').textContent = currentUser;
-            document.getElementById('roleDisplay').textContent = currentRole === 'admin' ? '🔑 ADMINISTRATEUR' : '👤 AGENT';
-
-            if (currentRole === 'admin') {
-                document.getElementById('dashboardKpis').classList.remove('hidden');
-                document.getElementById('tabDashboard').style.display = 'inline-block';
-                document.getElementById('tabUsers').style.display = 'inline-block';
-                document.getElementById('tabAudit').style.display = 'inline-block';
-                document.getElementById('tabRapport').style.display = 'inline-block';
-            }
-
-            loadAllData();
-        }
-    </script>
+  </div>
+
+  <div id="t-dash" class="tab hidden">
+    <div class="card">
+      <h2>Tableau de bord</h2>
+      <div class="row">
+        <div><label>Période du</label><input id="f1" type="date" onchange="dash()"></div>
+        <div><label>au</label><input id="f2" type="date" onchange="dash()"></div>
+      </div>
+      <div class="bar">
+        <button class="gray sm" onclick="resetF()">🔄 Réinitialiser</button>
+        <button class="sm" onclick="csv()">📥 Exporter CSV</button>
+        <button class="sm" onclick="printDash()">🖨️ Imprimer</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Montant total</small><b id="k1"></b></div>
+        <div class="kpi"><small>Ristournes (15%)</small><b id="k2"></b></div>
+        <div class="kpi"><small>Recettes</small><b id="k3"></b></div>
+        <div class="kpi"><small>N° en doublon</small><b id="k4"></b></div>
+      </div>
+      <h2>Résumé par date</h2><div id="sum" class="wrap"></div>
+      <h2 style="margin-top:16px">Détail des recettes</h2><div id="det" class="wrap"></div>
+    </div>
+  </div>
+
+  <div id="t-users" class="tab hidden">
+    <div class="card">
+      <h2>Créer un agent</h2>
+      <div class="row">
+        <div><label>Nom de l'agent *</label><input id="nu" autocomplete="off"></div>
+        <div><label>Mot de passe * (6 caractères minimum)</label><input id="np" autocomplete="off"></div>
+      </div>
+      <div class="bar"><button class="ok" onclick="addUser()">➕ Créer l'agent</button></div>
+      <h2 style="margin-top:16px">Utilisateurs</h2>
+      <div id="ut" class="wrap"></div>
+    </div>
+  </div>
+
+  <div id="t-audit" class="tab hidden">
+    <div class="card">
+      <h2>Historique des actions</h2>
+      <label>Utilisateur</label><select id="af" onchange="audit()"></select>
+      <div id="at" class="wrap"></div>
+    </div>
+  </div>
+
+  <div id="t-rapport" class="tab hidden">
+    <div class="card">
+      <h2>Rapport par période</h2>
+      <div class="row">
+        <div><label>Du</label><input id="r1" type="date"></div>
+        <div><label>Au</label><input id="r2" type="date"></div>
+      </div>
+      <div class="bar">
+        <button class="ok" onclick="report()">📋 Générer</button>
+        <button class="sm" onclick="printRep()">🖨️ Imprimer</button>
+      </div>
+      <div id="rep" class="wrap"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="card">
+    <h2>✏️ Modifier la saisie</h2>
+    <div class="row">
+      <div><label>N° du reçu *</label><input id="en"></div>
+      <div><label>Date d'émission *</label><input id="ed" type="date"></div>
+      <div><label>Nom du demandeur *</label><input id="edem"></div>
+      <div><label>Nom du porteur (optionnel)</label><input id="epor"></div>
+      <div><label>Montant (FCFA) *</label><input id="em" type="number" min="0"></div>
+      <div><label>Description</label><input id="edesc"></div>
+    </div>
+    <p id="einfo" style="color:#888;font-size:.85em;margin-top:8px"></p>
+    <div class="bar"><button class="ok" onclick="saveEdit()">✅ Enregistrer</button><button class="gray" onclick="closeM()">Annuler</button></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+<div id="pa"></div>
+
+<script>
+setTimeout(function(){if(!window.__ok){var e=document.getElementById('lerr');if(e)e.textContent='Impossible de charger la base de données. Vérifiez la connexion internet puis rechargez la page.'}},8000);
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,writeBatch,query,where,orderBy,limit,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+window.__ok=1;
+
+/* ===== Configuration Firebase (projet ccin-recettes) ===== */
+const cfg={apiKey:"AIzaSyBstC-H43LX452HLYCJQGdAwnjZJGQLczQ",authDomain:"ccin-recettes.firebaseapp.com",projectId:"ccin-recettes",messagingSenderId:"640332480799",appId:"1:640332480799:web:e9e64684ab14adbe17702a"};
+const app=initializeApp(cfg),auth=getAuth(app);
+const db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:0});
+const mt=r=>+r.montant||0, rs=r=>mt(r)*0.15;
+const sum=(L,f)=>L.reduce((s,r)=>s+f(r),0);
+const cmp=(a,b)=>String(a.numRecu).localeCompare(String(b.numRecu),undefined,{numeric:true});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const em=n=>{const s=String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');return s?s+'@ccin.app':''};
+const errTxt=e=>({'auth/invalid-credential':'Identifiants incorrects','auth/wrong-password':'Identifiants incorrects','auth/user-not-found':'Identifiants incorrects','auth/email-already-in-use':'Ce nom est déjà utilisé : choisissez-en un autre','auth/weak-password':'Mot de passe trop court (6 caractères minimum)','auth/network-request-failed':'Pas de connexion internet','auth/too-many-requests':'Trop d\'essais, réessayez plus tard','auth/requires-recent-login':'Reconnectez-vous puis réessayez','permission-denied':'Accès refusé : vérifiez les règles Firestore'}[e.code]||('Erreur : '+(e.code||e.message)));
+
+let me=null,R=[],U=[],A=[],unsubs=[],booting=false,editId=null,sec=null;
+const isAdmin=()=>me&&me.role==='admin';
+const live=()=>R.filter(r=>!r.deleted);
+const log=(action,details)=>addDoc(collection(db,'audit'),{ts:new Date().toISOString(),user:me?me.username:'',action,details}).catch(()=>{});
+function msg(t,k){
+  const e=$('toast');e.textContent=t;e.className=k==='err'?'t-err':'t-ok';
+  clearTimeout(msg.t);msg.t=setTimeout(()=>e.classList.add('hidden'),3500);
+}
+
+/* ---------- Connexion ---------- */
+onAuthStateChanged(auth,async u=>{
+  if(booting)return;
+  unsubs.forEach(f=>f());unsubs=[];
+  if(!u){me=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');checkSetup();return}
+  try{
+    const s=await getDoc(doc(db,'users',u.uid));
+    if(!s.exists()){await signOut(auth);$('lerr').textContent="Ce compte n'est pas autorisé";return}
+    me={uid:u.uid,username:s.data().username,role:s.data().role};enter();
+  }catch(e){$('lerr').textContent=errTxt(e)}
+});
+async function checkSetup(){
+  try{const s=await getDoc(doc(db,'meta','admin'));$('setupBox').classList.toggle('hidden',s.exists());$('loginForm').classList.toggle('hidden',!s.exists())}
+  catch(e){if(e.code==='permission-denied')$('lerr').textContent=errTxt(e)}
+}
+async function login(){
+  const e=em($('lu').value),p=$('lp').value;
+  if(!e||!p){$('lerr').textContent='Saisissez le nom et le mot de passe';return}
+  try{$('lerr').textContent='';await signInWithEmailAndPassword(auth,e,p);$('lp').value=''}catch(x){$('lerr').textContent=errTxt(x)}
+}
+async function setupAdmin(){
+  const n=$('su').value.trim(),p=$('sp').value,e=em(n);let c=null;
+  if(!e||p.length<6){$('lerr').textContent='Nom requis et mot de passe de 6 caractères minimum';return}
+  booting=true;
+  try{
+    c=await createUserWithEmailAndPassword(auth,e,p);
+    const b=writeBatch(db),t=new Date().toISOString();
+    b.set(doc(db,'users',c.user.uid),{username:n,role:'admin',createdAt:t});
+    b.set(doc(db,'meta','admin'),{uid:c.user.uid,at:t});
+    await b.commit();
+    booting=false;me={uid:c.user.uid,username:n,role:'admin'};enter();
+  }catch(x){
+    booting=false;
+    if(c)await c.user.delete().catch(()=>{});
+    await signOut(auth).catch(()=>{});
+    $('lerr').textContent=errTxt(x);
+  }
+}
+function logout(){log('déconnexion',me.username+' déconnecté').finally(()=>signOut(auth))}
+async function myPw(){
+  const p=prompt('Nouveau mot de passe (6 caractères minimum) :');if(!p)return;
+  try{await updatePassword(auth.currentUser,p);msg('✅ Mot de passe modifié')}catch(x){msg(errTxt(x),'err')}
+}
+
+/* ---------- Démarrage de la session + synchronisation ---------- */
+function enter(){
+  $('login').classList.add('hidden');$('app').classList.remove('hidden');$('lerr').textContent='';
+  $('who').textContent=me.username+' ('+(isAdmin()?'administrateur':'agent')+')';
+  document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hidden',!isAdmin()));
+  $('mine').classList.toggle('hidden',isAdmin());
+  $('d').value=today();$('r1').value=today();$('r2').value=today();
+  show('saisie');
+  const rq=isAdmin()?collection(db,'recus'):query(collection(db,'recus'),where('agentUid','==',me.uid));
+  unsubs.push(onSnapshot(rq,{includeMetadataChanges:true},s=>{
+    R=s.docs.map(d=>({id:d.id,...d.data()}));
+    $('sync').textContent=(s.metadata.hasPendingWrites||s.metadata.fromCache)?'⏳ en attente de synchronisation':'✅ synchronisé';
+    render();
+  },e=>msg(errTxt(e),'err')));
+  if(isAdmin()){
+    unsubs.push(onSnapshot(collection(db,'users'),s=>{U=s.docs.map(d=>({id:d.id,...d.data()}));userTable()},e=>msg(errTxt(e),'err')));
+    unsubs.push(onSnapshot(query(collection(db,'audit'),orderBy('ts','desc'),limit(200)),s=>{A=s.docs.map(d=>d.data());audit()},e=>msg(errTxt(e),'err')));
+  }
+}
+function show(t){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('hidden',e.id!=='t-'+t));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+}
+function render(){fillLists();if(isAdmin()){dash();userTable()}else mine()}
+function fillLists(){
+  const u=a=>[...new Set(a.filter(Boolean))].sort();
+  const o=a=>a.map(v=>'<option value="'+esc(v)+'">').join('');
+  $('dl1').innerHTML=o(u(R.map(r=>r.demandeur)));
+  $('dl2').innerHTML=o(u(R.map(r=>r.porteur)));
+}
+
+/* ---------- Saisie ---------- */
+function dups(){const c={};live().forEach(r=>{c[r.numRecu]=(c[r.numRecu]||0)+1});return c}
+function add(){
+  const r={numRecu:$('n').value.trim(),demandeur:$('dem').value.trim(),porteur:$('por').value.trim(),
+    dateEmission:$('d').value,montant:parseFloat($('m').value),description:$('desc').value.trim(),
+    agent:me.username,agentUid:me.uid,dateCreation:new Date().toISOString(),deleted:false};
+  if(!r.numRecu||!r.demandeur||!r.dateEmission||!(r.montant>0)){msg('Remplissez le N°, le demandeur, la date et le montant','err');return}
+  r.ristourne=r.montant*0.15;
+  const dup=live().some(x=>x.numRecu===r.numRecu);
+  addDoc(collection(db,'recus'),r).catch(e=>msg(errTxt(e),'err'));
+  log('saisie','N° '+r.numRecu+' - '+fmt(r.montant)+' FCFA'+(dup?' - DOUBLON':''));
+  ['n','dem','por','m','desc'].forEach(k=>$(k).value='');
+  msg(dup?'⚠️ Enregistré, mais ce N° existe déjà (doublon)':'✅ Reçu enregistré',dup?'err':'ok');
+  $('n').focus();
+}
+
+/* ---------- Tableaux ---------- */
+function table(L,D,act){
+  return '<table><thead><tr><th>N°</th><th>Demandeur</th><th>Date</th><th class="num">Montant</th><th class="num">Ristourne</th>'+(act?'<th>Actions</th>':'')+'</tr></thead><tbody>'
+  +L.map(r=>{const d=D[r.numRecu]>1;
+    return '<tr class="'+(d?'dup':'')+'"><td><b>'+esc(r.numRecu)+'</b>'+(d?' <span class="bd">DOUBLON</span>':'')+'</td><td>'+esc(r.demandeur)+'</td><td>'+esc(r.dateEmission)+'</td><td class="num">'+fmt(mt(r))+'</td><td class="num">'+fmt(rs(r))+'</td>'
+    +(act?'<td class="num"><button class="sm ok" onclick="edit(\''+r.id+'\')">✏️</button> <button class="sm red" onclick="del(\''+r.id+'\')">🗑️</button></td>':'')+'</tr>'}).join('')
+  +'</tbody></table>';
+}
+const mineList=()=>live().filter(r=>r.agentUid===me.uid).sort(cmp);
+function mine(){
+  const L=mineList();
+  $('mk').innerHTML='<div class="kpi"><small>Montant total</small><b>'+fmt(sum(L,mt))+' FCFA</b></div><div class="kpi"><small>Ristournes (15%)</small><b>'+fmt(sum(L,rs))+' FCFA</b></div><div class="kpi"><small>Recettes</small><b>'+L.length+'</b></div>';
+  $('mt').innerHTML=table(L,dups(),false);
+}
+function filtered(){
+  const a=$('f1').value,b=$('f2').value;
+  return live().filter(r=>(!a||r.dateEmission>=a)&&(!b||r.dateEmission<=b)).sort(cmp);
+}
+function periodTxt(){const a=$('f1').value,b=$('f2').value;return a||b?('du '+(a||'...')+' au '+(b||'...')):'(toutes périodes)'}
+function resetF(){$('f1').value='';$('f2').value='';dash()}
+function dash(){
+  const L=filtered(),D=dups();
+  $('k1').textContent=fmt(sum(L,mt))+' FCFA';$('k2').textContent=fmt(sum(L,rs))+' FCFA';
+  $('k3').textContent=L.length;$('k4').textContent=Object.values(D).filter(v=>v>1).length;
+  const g={};
+  L.forEach(r=>{const x=g[r.dateEmission]=g[r.dateEmission]||{n:0,m:0,a:new Set()};x.n++;x.m+=mt(r);x.a.add(r.agent)});
+  $('sum').innerHTML='<table><thead><tr><th>Date</th><th>Recettes</th><th class="num">Montant</th><th class="num">Ristournes</th><th>Agents</th></tr></thead><tbody>'
+  +Object.keys(g).sort().reverse().map(d=>{const x=g[d];return '<tr><td>'+esc(d)+'</td><td>'+x.n+'</td><td class="num">'+fmt(x.m)+'</td><td class="num">'+fmt(x.m*0.15)+'</td><td>'+esc([...x.a].join(', '))+'</td></tr>'}).join('')+'</tbody></table>';
+  $('det').innerHTML=table(L,D,true);
+}
+
+/* ---------- Modifier / supprimer (administrateur) ---------- */
+function edit(id){
+  const r=R.find(x=>x.id===id);if(!r)return;editId=id;
+  [['en',r.numRecu],['ed',r.dateEmission],['edem',r.demandeur],['epor',r.porteur||''],['em',r.montant],['edesc',r.description||'']].forEach(p=>{$(p[0]).value=p[1]});
+  $('einfo').textContent='Saisi par '+r.agent;$('modal').classList.remove('hidden');
+}
+function closeM(){$('modal').classList.add('hidden');editId=null}
+function saveEdit(){
+  const r=R.find(x=>x.id===editId);if(!r)return;
+  const n=$('en').value.trim(),dem=$('edem').value.trim(),d=$('ed').value,m=parseFloat($('em').value);
+  if(!n||!dem||!d||!(m>0)){msg('Remplissez le N°, le demandeur, la date et le montant','err');return}
+  log('modification','N° '+r.numRecu+' → '+n+' ; '+fmt(r.montant)+' → '+fmt(m)+' FCFA');
+  updateDoc(doc(db,'recus',r.id),{numRecu:n,demandeur:dem,dateEmission:d,porteur:$('epor').value.trim(),montant:m,description:$('edesc').value.trim(),ristourne:m*0.15}).catch(e=>msg(errTxt(e),'err'));
+  closeM();msg('✅ Reçu modifié');
+}
+function del(id){
+  const r=R.find(x=>x.id===id);if(!r||!confirm('Supprimer le reçu N° '+r.numRecu+' ?'))return;
+  updateDoc(doc(db,'recus',id),{deleted:true}).catch(e=>msg(errTxt(e),'err'));
+  log('suppression','N° '+r.numRecu+' - '+fmt(r.montant)+' FCFA');msg('Reçu supprimé');
+}
+
+/* ---------- Utilisateurs ---------- */
+async function addUser(){
+  const n=$('nu').value.trim(),p=$('np').value,e=em(n);
+  if(!e||p.length<6){msg('Nom requis et mot de passe de 6 caractères minimum','err');return}
+  if(U.some(u=>u.username.toLowerCase()===n.toLowerCase())){msg('Cet utilisateur existe déjà','err');return}
+  try{
+    const a2=getAuth(sec||(sec=initializeApp(cfg,'sec')));
+    const c=await createUserWithEmailAndPassword(a2,e,p);
+    await setDoc(doc(db,'users',c.user.uid),{username:n,role:'agent',createdAt:new Date().toISOString()});
+    await signOut(a2);
+    log('création_user','Agent créé : '+n);
+    $('nu').value='';$('np').value='';msg('✅ Agent "'+n+'" créé');
+  }catch(x){msg(errTxt(x),'err')}
+}
+function userTable(){
+  $('ut').innerHTML='<table><thead><tr><th>Nom</th><th>Rôle</th><th>Recettes</th><th class="num">Montant</th><th></th></tr></thead><tbody>'
+  +U.map(u=>{const L=live().filter(r=>r.agentUid===u.id);
+    return '<tr><td>'+esc(u.username)+'</td><td>'+(u.role==='admin'?'Admin':'Agent')+'</td><td>'+L.length+'</td><td class="num">'+fmt(sum(L,mt))+'</td><td class="num">'
+    +(u.role==='admin'?'':'<button class="sm red" data-id="'+esc(u.id)+'" data-n="'+esc(u.username)+'" onclick="delUser(this.dataset.id,this.dataset.n)">🗑️</button>')+'</td></tr>'}).join('')
+  +'</tbody></table>';
+}
+function delUser(id,name){
+  if(!confirm('Retirer l\'accès de l\'agent "'+name+'" ? Ses recettes sont conservées.'))return;
+  deleteDoc(doc(db,'users',id)).then(()=>log('suppression_user','Agent retiré : '+name)).catch(e=>msg(errTxt(e),'err'));
+}
+
+/* ---------- Audit ---------- */
+function audit(){
+  const sel=$('af'),cur=sel.value;
+  sel.innerHTML='<option value="">Tous</option>'+[...new Set(A.map(a=>a.user))].map(n=>'<option value="'+esc(n)+'"'+(n===cur?' selected':'')+'>'+esc(n)+'</option>').join('');
+  const L=A.filter(a=>!sel.value||a.user===sel.value);
+  $('at').innerHTML='<table><thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead><tbody>'
+  +L.map(a=>'<tr><td>'+esc(new Date(a.ts).toLocaleString('fr-FR'))+'</td><td>'+esc(a.user)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.details)+'</td></tr>').join('')+'</tbody></table>';
+}
+
+/* ---------- Rapport, impression, export ---------- */
+function report(){
+  const a=$('r1').value,b=$('r2').value;
+  if(!a||!b){msg('Choisissez les deux dates','err');return}
+  const L=live().filter(r=>r.dateEmission>=a&&r.dateEmission<=b).sort(cmp),g={};
+  L.forEach(r=>{const x=g[r.agent]=g[r.agent]||{n:0,m:0};x.n++;x.m+=mt(r)});
+  $('rep').innerHTML='<h1 style="margin-top:8px">CHAMBRE DE COMMERCE DU NIGER</h1><h2>Rapport du '+esc(a)+' au '+esc(b)+'</h2>'
+  +'<p>Établi par '+esc(me.username)+' le '+new Date().toLocaleDateString('fr-FR')+'</p>'
+  +'<p style="margin:8px 0"><b>'+L.length+'</b> recettes - Montant : <b>'+fmt(sum(L,mt))+' FCFA</b> - Ristournes (15%) : <b>'+fmt(sum(L,rs))+' FCFA</b></p>'
+  +'<table><thead><tr><th>Agent</th><th>Recettes</th><th class="num">Montant</th><th class="num">Ristournes</th></tr></thead><tbody>'
+  +Object.keys(g).map(k=>'<tr><td>'+esc(k)+'</td><td>'+g[k].n+'</td><td class="num">'+fmt(g[k].m)+'</td><td class="num">'+fmt(g[k].m*0.15)+'</td></tr>').join('')+'</tbody></table>';
+}
+function printHTML(h){$('pa').innerHTML=h;window.print()}
+function printRows(L,t){
+  printHTML('<h1>CHAMBRE DE COMMERCE DU NIGER</h1><h2>'+esc(t)+'</h2><p>Édité le '+new Date().toLocaleDateString('fr-FR')+'</p>'
+  +'<table><thead><tr><th>N°</th><th>Demandeur</th><th>Date</th><th class="num">Montant</th><th class="num">Ristournes</th></tr></thead><tbody>'
+  +L.map(r=>'<tr><td>'+esc(r.numRecu)+'</td><td>'+esc(r.demandeur)+'</td><td>'+esc(r.dateEmission)+'</td><td class="num">'+fmt(mt(r))+'</td><td class="num">'+fmt(rs(r))+'</td></tr>').join('')
+  +'<tr><th colspan="3">TOTAL</th><th class="num">'+fmt(sum(L,mt))+'</th><th class="num">'+fmt(sum(L,rs))+'</th></tr></tbody></table>');
+}
+const printMine=()=>printRows(mineList(),'Mes recettes');
+const printDash=()=>printRows(filtered(),'Recettes '+periodTxt());
+const printRep=()=>printHTML($('rep').innerHTML);
+function csv(){
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const rows=['Date;N°;Demandeur;Porteur;Agent;Montant;Ristourne'].concat(filtered().map(r=>[r.dateEmission,q(r.numRecu),q(r.demandeur),q(r.porteur),q(r.agent),mt(r),rs(r)].join(';')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='recettes.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- Les modules ne créent pas de fonctions globales : on les expose ---------- */
+Object.assign(window,{login,logout,setupAdmin,myPw,show,add,printMine,printDash,printRep,dash,resetF,csv,addUser,audit,report,edit,del,saveEdit,closeM,delUser});
+$('lp').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('lu').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+</script>
 </body>
 </html>
